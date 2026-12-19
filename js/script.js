@@ -1,15 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
   // Phone Number
-  const PHONE_DISPLAY = "+92 344 4448413";
-  const PHONE_TEL = "tel:+92344 4448413";
+  const PHONE_DISPLAY = "+92 344444841";
+  const PHONE_TEL = "tel:+92344444841";
 
   // Email Address
   const EMAIL_ADDRESS = "info@spartanengineering.com";
 
   // Address (Line 1 aur Line 2 alag rakhein)
-  const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya, DHA Phase 6,";
-  const ADDRESS_LINE_2 = "Lahore";
+  const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
+  const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
   // Phone update (saare pages par)
   document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = EMAIL_ADDRESS;
   });
 
-  // Footer Address update (Home, Contact, Projects, Careers sab par)
+  // Footer Address update
   const fullAddressSingleLine = `${ADDRESS_LINE_1} ${ADDRESS_LINE_2}`;
   document.querySelectorAll(".footer-contact li:first-child span").forEach((el) => {
     el.textContent = fullAddressSingleLine;
