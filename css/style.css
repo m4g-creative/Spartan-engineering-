@@ -66,7 +66,7 @@ ul {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 90px;
+  min-height: 84px;
   padding: 4px 14px;
   max-width: 1200px;
   margin: 0 auto;
@@ -79,9 +79,10 @@ ul {
 }
 
 .brand-logo {
-  max-height: 82px;
-  height: 78px;
+  height: 64px;
+  max-height: 72px;
   width: auto;
+  max-width: 120px;
   object-fit: contain;
 }
 
@@ -182,7 +183,7 @@ ul {
   display: none;
   background: var(--off-white);
   border-top: 1px solid #d9e2ec;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 84px);
   overflow-y: auto;
 }
 
@@ -291,7 +292,7 @@ ul {
   position: relative;
   background-color: var(--navy-deep);
   color: var(--white);
-  min-height: calc(100vh - 90px);
+  min-height: calc(100vh - 84px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1006,7 +1007,6 @@ ul {
   line-height: 1.65;
 }
 
-/* COMPETITIVE BENEFITS */
 .benefits-section {
   background: #f2f4f8;
   padding: 56px 0 24px;
@@ -1045,7 +1045,6 @@ ul {
   letter-spacing: 0.26em;
   line-height: 1.5;
   margin-bottom: 24px;
-  text-transform: none;
 }
 
 .benefit-item p {
@@ -1054,7 +1053,6 @@ ul {
   line-height: 1.75;
 }
 
-/* OUR HIRING PROCESS */
 .hiring-section {
   background: var(--navy-section);
   color: var(--white);
@@ -1113,7 +1111,11 @@ ul {
 }
 
 .footer-logo {
-  max-height: 96px;
+  height: 78px;
+  max-height: 90px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
   margin-bottom: 18px;
 }
 
@@ -1201,13 +1203,14 @@ ul {
 
 @media (max-width: 600px) {
   .header-bar {
-    min-height: 84px;
+    min-height: 72px;
     padding: 3px 12px;
   }
 
   .brand-logo {
-    height: 72px;
-    max-height: 76px;
+    height: 52px;
+    max-height: 58px;
+    max-width: 96px;
   }
 
   .menu-toggle {
@@ -1216,8 +1219,8 @@ ul {
   }
 
   .btn-contact {
-    padding: 9px 16px;
-    font-size: 14px;
+    padding: 9px 15px;
+    font-size: 13.5px;
   }
 
   .contact-banner-img {
