@@ -1,4 +1,46 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ================= CENTRAL CONTACT SETTINGS =================
+  // Phone Number
+  const PHONE_DISPLAY = "+92 344 4448413";
+  const PHONE_TEL = "tel:+92344 4448413";
+
+  // Email Address
+  const EMAIL_ADDRESS = "info@spartanengineering.com";
+
+  // Address (Line 1 aur Line 2 alag rakhein)
+  const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya, DHA Phase 6,";
+  const ADDRESS_LINE_2 = "Lahore";
+
+  // Phone update (saare pages par)
+  document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
+    el.setAttribute("href", PHONE_TEL);
+    el.textContent = PHONE_DISPLAY;
+  });
+
+  // Email update (saare pages par)
+  document.querySelectorAll('a[href^="mailto:"]').forEach((el) => {
+    el.setAttribute("href", `mailto:${EMAIL_ADDRESS}`);
+    el.textContent = EMAIL_ADDRESS;
+  });
+
+  // Footer Address update (Home, Contact, Projects, Careers sab par)
+  const fullAddressSingleLine = `${ADDRESS_LINE_1} ${ADDRESS_LINE_2}`;
+  document.querySelectorAll(".footer-contact li:first-child span").forEach((el) => {
+    el.textContent = fullAddressSingleLine;
+  });
+
+  // Contact Us page "Find Us Here" Address update
+  document.querySelectorAll(".contact-info-block").forEach((block) => {
+    const heading = block.querySelector("h2");
+    if (heading && heading.textContent.trim().toLowerCase() === "find us here") {
+      const p = block.querySelector("p");
+      if (p) {
+        p.innerHTML = `${ADDRESS_LINE_1}<br>${ADDRESS_LINE_2}`;
+      }
+    }
+  });
+  // ============================================================
+
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
   const dropdownButtons = document.querySelectorAll(".dropdown-btn");
