@@ -1,35 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
-  // Phone Number
   const PHONE_DISPLAY = "+92 344444841";
   const PHONE_TEL = "tel:+92344444841";
-
-  // Email Address
   const EMAIL_ADDRESS = "info@spartanengineering.com";
-
-  // Address (Line 1 aur Line 2 alag rakhein)
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
-  // Phone update (saare pages par)
   document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
     el.setAttribute("href", PHONE_TEL);
     el.textContent = PHONE_DISPLAY;
   });
 
-  // Email update (saare pages par)
   document.querySelectorAll('a[href^="mailto:"]').forEach((el) => {
     el.setAttribute("href", `mailto:${EMAIL_ADDRESS}`);
     el.textContent = EMAIL_ADDRESS;
   });
 
-  // Footer Address update
   const fullAddressSingleLine = `${ADDRESS_LINE_1} ${ADDRESS_LINE_2}`;
   document.querySelectorAll(".footer-contact li:first-child span").forEach((el) => {
     el.textContent = fullAddressSingleLine;
   });
 
-  // Contact Us page "Find Us Here" Address update
   document.querySelectorAll(".contact-info-block").forEach((block) => {
     const heading = block.querySelector("h2");
     if (heading && heading.textContent.trim().toLowerCase() === "find us here") {
@@ -39,13 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-  // ============================================================
 
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
   const dropdownButtons = document.querySelectorAll(".dropdown-btn");
 
-  // Menu Toggle
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
@@ -55,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Nested Accordion Dropdowns
   dropdownButtons.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -73,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero 3-Image Slideshow (auto fade every 4.5s)
+  // Hero Slideshow
   const heroSlides = document.querySelectorAll(".hero-slide");
   let activeSlide = 0;
 
@@ -85,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4500);
   }
 
-  // One-Time Reveal Animation
+  // One-Time Reveal
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -104,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-  // Stats Counter Animation (runs once only)
+  // Stats Counters
   const statNumbers = document.querySelectorAll(".stat-number");
   let countersDone = false;
 
@@ -158,11 +146,67 @@ document.addEventListener("DOMContentLoaded", () => {
     runCounters();
   }
 
-  // Home Page Consultation Form Validation
+  // FAQ Accordion
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const btn = item.querySelector(".faq-question");
+    const icon = item.querySelector(".faq-icon");
+    if (!btn) return;
+
+    btn.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
+
+      // Agar ek time par ek hi open rakhna ho to neeche wali 4 lines uncomment/use karein:
+      faqItems.forEach((other) => {
+        if (other !== item && other.classList.contains("open")) {
+          other.classList.remove("open");
+          const otherBtn = other.querySelector(".faq-question");
+          const otherIcon = other.querySelector(".faq-icon");
+          if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          if (otherIcon) otherIcon.textContent = "+";
+        }
+      });
+
+      item.classList.toggle("open", !isOpen);
+      btn.setAttribute("aria-expanded", !isOpen);
+      if (icon) icon.textContent = !isOpen ? "−" : "+";
+    });
+  });
+
+  // Form Validation Helper
+  const validateForm = (formId, nameId, emailId, statusId, errorColor) => {
+    const form = document.getElementById(formId);
+    const status = document.getElementById(statusId);
+    if (!form || !status) return;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById(nameId).value.trim();
+      const emailVal = document.getElementById(emailId).value.trim();
+
+      if (!nameVal) {
+        status.style.color = errorColor;
+        status.textContent = "Please enter your full name.";
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailVal)) {
+        status.style.color = errorColor;
+        status.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      status.style.color = "#166534";
+      status.textContent = "Thank you. Our team will contact you shortly.";
+      form.reset();
+    });
+  };
+
+  // Home Consultation Form
   const consultForm = document.getElementById("consultForm");
   const formStatus = document.getElementById("formStatus");
-
-  if (consultForm) {
+  if (consultForm && formStatus) {
     consultForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const fname = document.getElementById("fname").value.trim();
@@ -187,14 +231,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact Us Page Form Validation
+  // Contact Us Form
   const contactForm = document.getElementById("contactForm");
   const contactStatus = document.getElementById("contactStatus");
-
-  if (contactForm) {
+  if (contactForm && contactStatus) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-
       const phone = document.getElementById("cPhone").value.trim();
       const email = document.getElementById("cEmail").value.trim();
 
@@ -217,63 +259,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Projects Page CTA Form Validation
-  const projectsForm = document.getElementById("projectsForm");
-  const projectsStatus = document.getElementById("projectsStatus");
-
-  if (projectsForm) {
-    projectsForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const fullName = document.getElementById("pFullName").value.trim();
-      const email = document.getElementById("pEmail").value.trim();
-
-      if (!fullName) {
-        projectsStatus.style.color = "#b42318";
-        projectsStatus.textContent = "Please enter your full name.";
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        projectsStatus.style.color = "#b42318";
-        projectsStatus.textContent = "Please enter a valid email address.";
-        return;
-      }
-
-      projectsStatus.style.color = "#166534";
-      projectsStatus.textContent = "Thank you. Our team will contact you shortly.";
-      projectsForm.reset();
-    });
-  }
-
-  // Careers Page CTA Form Validation
-  const careersForm = document.getElementById("careersForm");
-  const careersStatus = document.getElementById("careersStatus");
-
-  if (careersForm) {
-    careersForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const fullName = document.getElementById("carFullName").value.trim();
-      const email = document.getElementById("carEmail").value.trim();
-
-      if (!fullName) {
-        careersStatus.style.color = "#b42318";
-        careersStatus.textContent = "Please enter your full name.";
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        careersStatus.style.color = "#b42318";
-        careersStatus.textContent = "Please enter a valid email address.";
-        return;
-      }
-
-      careersStatus.style.color = "#166534";
-      careersStatus.textContent = "Thank you. Our team will contact you shortly.";
-      careersForm.reset();
-    });
-  }
+  // Projects, Careers & ATG Forms
+  validateForm("projectsForm", "pFullName", "pEmail", "projectsStatus", "#b42318");
+  validateForm("careersForm", "carFullName", "carEmail", "careersStatus", "#b42318");
+  validateForm("atgForm", "atgFullName", "atgEmail", "atgStatus", "#b42318");
 });
