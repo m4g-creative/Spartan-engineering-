@@ -495,7 +495,6 @@ ul {
   font-weight: 600;
 }
 
-/* Wide image cutout */
 .wide-image {
   width: 100%;
   height: 240px;
@@ -752,7 +751,7 @@ ul {
   min-height: 22px;
 }
 
-/* ================= PROJECTS / ATG HERO ================= */
+/* ================= PROJECTS / ATG / SUGAR / FUEL HERO ================= */
 .projects-hero {
   position: relative;
   min-height: 540px;
@@ -880,7 +879,6 @@ ul {
   margin-bottom: 0;
 }
 
-/* Story cutout box */
 .story-image {
   width: 100%;
   height: 300px;
@@ -984,7 +982,6 @@ ul {
   line-height: 1.8;
 }
 
-/* ATG Dashboard Cutout Box */
 .atg-dashboard-wrap {
   margin-top: 34px;
   width: 100%;
@@ -1009,6 +1006,269 @@ ul {
 .atg-divider {
   width: 100%;
   max-width: 780px;
+  height: 1px;
+  background: rgba(214, 224, 236, 0.22);
+  margin: 46px auto;
+}
+
+/* ================= SUGAR & ETHANOL PAGE ================= */
+.sugar-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  text-align: left;
+  margin-right: auto;
+}
+
+.sugar-hero h1 {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.sugar-hero p {
+  font-size: clamp(1.02rem, 2.6vw, 1.25rem);
+  color: #dce6f2;
+  line-height: 1.65;
+  margin-bottom: 34px;
+  max-width: 680px;
+}
+
+.sugar-why-section {
+  background: #f4f6fa;
+  padding: 64px 0 72px;
+}
+
+.sugar-why-heading {
+  text-align: center;
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.22;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.sugar-why-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sugar-why-item h3 {
+  font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.sugar-why-item p {
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  color: #364b68;
+  line-height: 1.7;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.sugar-efficiency-section {
+  background: var(--navy-section);
+  color: var(--white);
+  padding: 64px 0 72px;
+  text-align: center;
+}
+
+.sugar-efficiency-heading {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 760px;
+  margin: 0 auto 54px;
+}
+
+.sugar-eff-block {
+  max-width: 780px;
+  margin: 0 auto 42px;
+}
+
+.sugar-eff-block:last-child {
+  margin-bottom: 0;
+}
+
+.sugar-eff-block h3 {
+  font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.sugar-eff-block p {
+  font-size: clamp(1.02rem, 2.8vw, 1.2rem);
+  color: #dce6f2;
+  line-height: 1.8;
+}
+
+.sugar-refinery-wrap {
+  max-width: 780px;
+  margin: 0 auto 42px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  background-color: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  overflow: hidden;
+}
+
+.sugar-refinery-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sugar-divider {
+  width: 100%;
+  max-width: 780px;
+  height: 1px;
+  background: rgba(214, 224, 236, 0.22);
+  margin: 46px auto;
+}
+
+/* ================= FUEL FILLING RETAIL PAGE ================= */
+.fuel-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  text-align: left;
+  margin-right: auto;
+}
+
+.fuel-hero h1 {
+  font-size: clamp(2.2rem, 7.5vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.fuel-hero p {
+  font-size: clamp(1.02rem, 2.6vw, 1.24rem);
+  color: #dce6f2;
+  line-height: 1.65;
+  margin-bottom: 34px;
+  max-width: 660px;
+}
+
+.fuel-core-section {
+  background: #f4f6fa;
+  padding: 64px 0 72px;
+}
+
+.fuel-core-heading {
+  text-align: center;
+  font-size: clamp(2rem, 6.2vw, 2.9rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.2;
+  margin-bottom: 56px;
+}
+
+.fuel-core-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fuel-core-item h3 {
+  font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.fuel-core-item p {
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  color: #364b68;
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.fuel-solutions-section {
+  background: var(--navy-section);
+  color: var(--white);
+  padding: 64px 0 72px;
+  text-align: center;
+}
+
+.fuel-solutions-heading {
+  font-size: clamp(2rem, 7.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 760px;
+  margin: 0 auto 54px;
+}
+
+.fuel-sol-block {
+  max-width: 800px;
+  margin: 0 auto 42px;
+}
+
+.fuel-sol-block:last-child {
+  margin-bottom: 0;
+}
+
+.fuel-sol-block h3 {
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.fuel-sol-block h3.fuel-accent-heading {
+  color: var(--steel-light);
+}
+
+.fuel-sol-block p {
+  font-size: clamp(1.02rem, 2.8vw, 1.22rem);
+  color: #dce6f2;
+  line-height: 1.8;
+}
+
+.fuel-image-wrap {
+  max-width: 800px;
+  margin: 0 auto 44px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  background-color: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  overflow: hidden;
+}
+
+.fuel-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.fuel-divider {
+  width: 100%;
+  max-width: 800px;
   height: 1px;
   background: rgba(214, 224, 236, 0.22);
   margin: 46px auto;
@@ -1279,7 +1539,6 @@ ul {
   padding: 56px 0 72px;
 }
 
-/* Hiring image cutout box */
 .hiring-image-box {
   width: 100%;
   max-width: 680px;
@@ -1426,6 +1685,14 @@ ul {
   .atg-feature-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .sugar-why-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fuel-core-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ================= MOBILE ================= */
@@ -1464,6 +1731,11 @@ ul {
     padding: 64px 20px;
   }
 
+  .sugar-hero-content,
+  .fuel-hero-content {
+    text-align: left;
+  }
+
   .careers-hero {
     min-height: 460px;
     padding: 64px 0;
@@ -1494,11 +1766,17 @@ ul {
   .projects-cta-section,
   .atg-features-section,
   .atg-proposal-section,
+  .sugar-why-section,
+  .sugar-efficiency-section,
+  .fuel-core-section,
+  .fuel-solutions-section,
   .faq-section {
     padding: 48px 0 56px;
   }
 
-  .atg-dashboard-wrap {
+  .atg-dashboard-wrap,
+  .sugar-refinery-wrap,
+  .fuel-image-wrap {
     margin-top: 24px;
     min-height: 180px;
   }
