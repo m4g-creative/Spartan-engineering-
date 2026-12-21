@@ -31,9 +31,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // ================= NAVIGATION MENU =================
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
+  const siteHeader = document.getElementById("siteHeader");
   const dropdownButtons = document.querySelectorAll(".dropdown-btn");
+
+  const isDesktopNav = () => window.innerWidth >= 900;
+
+  const closeAllDropdowns = () => {
+    document.querySelectorAll(".has-dropdown.open, .submenu-item.open").forEach((el) => {
+      el.classList.remove("open");
+    });
+  };
+
+  const closeMobileNav = () => {
+    if (mainNav) {
+      mainNav.classList.remove("open");
+      mainNav.setAttribute("aria-hidden", "true");
+    }
+    if (menuToggle) {
+      menuToggle.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  // Desktop par page load hote hi hardcoded 'open' classes hata dein
+  if (isDesktopNav()) {
+    closeAllDropdowns();
+  }
+
+  // Resize par desktop aane par open states clear kar dein
+  window.addEventListener("resize", () => {
+    if (isDesktopNav()) {
+      closeAllDropdowns();
+      closeMobileNav();
+    }
+  });
+
+  // Header se cursor bahar nikalte hi sab band (desktop)
+  if (siteHeader) {
+    siteHeader.addEventListener("mouseleave", () => {
+      if (isDesktopNav()) {
+        closeAllDropdowns();
+      }
+    });
+  }
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
@@ -44,8 +87,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Dropdown toggle sirf mobile/tablet par kaam kare
   dropdownButtons.forEach((btn) => {
     btn.addEventListener("click", (e) => {
+      if (isDesktopNav()) {
+        e.preventDefault();
+        closeAllDropdowns();
+        return;
+      }
+
       e.stopPropagation();
       const parentLi = btn.closest(".has-dropdown");
       const parentList = parentLi.parentElement;
@@ -61,7 +111,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero Slideshow
+  // Kisi bhi link par click hone par menu band ho jaye
+  document.querySelectorAll(".main-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      closeAllDropdowns();
+      closeMobileNav();
+    });
+  });
+
+  // ================= HERO SLIDESHOW =================
   const heroSlides = document.querySelectorAll(".hero-slide");
   let activeSlide = 0;
 
@@ -73,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4500);
   }
 
-  // One-Time Reveal
+  // ================= ONE-TIME REVEAL =================
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -92,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-  // Stats Counters
+  // ================= STATS COUNTERS =================
   const statNumbers = document.querySelectorAll(".stat-number");
   let countersDone = false;
 
@@ -146,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
     runCounters();
   }
 
-  // FAQ Accordion
+  // ================= FAQ ACCORDION =================
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     const btn = item.querySelector(".faq-question");
@@ -172,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Form Validation Helper
+  // ================= FORMS VALIDATION =================
   const validateForm = (formId, nameId, emailId, statusId, errorColor) => {
     const form = document.getElementById(formId);
     const status = document.getElementById(statusId);
