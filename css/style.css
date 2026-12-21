@@ -54,7 +54,7 @@ ul {
   padding: 0 20px;
 }
 
-/* ================= HEADER ================= */
+/* ================= HEADER (BASE / MOBILE) ================= */
 .site-header {
   position: sticky;
   top: 0;
@@ -1659,7 +1659,7 @@ ul {
   transform: translateY(0);
 }
 
-/* ================= DESKTOP ================= */
+/* ================= TABLET / DESKTOP (768px+) ================= */
 @media (min-width: 768px) {
   .stats-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -1695,7 +1695,201 @@ ul {
   }
 }
 
-/* ================= MOBILE ================= */
+/* ================= DESKTOP HORIZONTAL NAV (900px+) ================= */
+@media (min-width: 900px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 84px;
+    padding: 0 max(20px, calc((100vw - 1200px) / 2));
+  }
+
+  .header-bar {
+    display: contents;
+  }
+
+  .brand {
+    order: 1;
+    flex-shrink: 0;
+  }
+
+  .main-nav {
+    order: 2;
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    background: transparent;
+    border: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+  }
+
+  .nav-item {
+    border-bottom: none;
+    position: relative;
+  }
+
+  .nav-link {
+    width: auto;
+    padding: 10px 2px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    gap: 6px;
+    position: relative;
+    justify-content: flex-start;
+  }
+
+  /* Hover / Active Underline */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background-color: var(--navy-primary);
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after,
+  .has-dropdown:hover > .nav-link::after,
+  .has-dropdown.open > .nav-link::after {
+    width: 100%;
+  }
+
+  /* Desktop Dropdown Level 1 */
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    background: var(--white);
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    box-shadow: 0 10px 26px rgba(8, 22, 41, 0.15);
+    padding: 6px 0;
+    z-index: 1200;
+  }
+
+  .has-dropdown:hover > .submenu,
+  .has-dropdown.open > .submenu {
+    display: block;
+  }
+
+  .submenu-item {
+    border-top: none;
+    position: relative;
+  }
+
+  .submenu-link {
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    background: transparent;
+  }
+
+  .submenu-link:hover {
+    background: #ebf1f7;
+  }
+
+  .submenu-link::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    bottom: 5px;
+    width: 0;
+    height: 1.5px;
+    background: var(--navy-primary);
+    transition: width 0.25s ease;
+  }
+
+  .submenu-item:hover > .submenu-link::after {
+    width: calc(100% - 36px);
+  }
+
+  /* Desktop Dropdown Level 2 */
+  .nested-submenu {
+    display: none;
+    position: absolute;
+    top: -6px;
+    left: 100%;
+    min-width: 280px;
+    background: var(--white);
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    box-shadow: 0 10px 26px rgba(8, 22, 41, 0.15);
+    padding: 6px 0;
+    z-index: 1300;
+  }
+
+  .submenu-item:hover > .nested-submenu,
+  .submenu-item.open > .nested-submenu {
+    display: block;
+  }
+
+  .nested-submenu li {
+    border-top: none;
+  }
+
+  .nested-submenu a {
+    padding: 11px 18px;
+    font-size: 14px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .nested-submenu a:hover {
+    background: #ebf1f7;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nested-submenu a.active-link {
+    background: #ebf1f7;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Hide Hamburger on Desktop */
+  .menu-toggle {
+    display: none;
+  }
+
+  .header-right {
+    order: 3;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 900px) {
+  .nav-list {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .btn-contact {
+    padding: 9px 15px;
+    font-size: 13.5px;
+  }
+}
+
+/* ================= MOBILE (600px-) ================= */
 @media (max-width: 600px) {
   .header-bar {
     min-height: 72px;
