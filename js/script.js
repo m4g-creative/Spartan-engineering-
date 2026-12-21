@@ -6,6 +6,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
+  // WhatsApp Number (country code ke saath, bina + ya space)
+  const WHATSAPP_NUMBER = "92344444841";
+  const WHATSAPP_TEXT = "Hello Spartan Engineering & Control, I would like to inquire about your services.";
+
+  // Floating WhatsApp button par link set karein
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
+  document.querySelectorAll(".whatsapp-float").forEach((el) => {
+    el.setAttribute("href", whatsappUrl);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+
   document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
     el.setAttribute("href", PHONE_TEL);
     el.textContent = PHONE_DISPLAY;
@@ -56,12 +68,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Desktop par page load hote hi hardcoded 'open' classes hata dein
   if (isDesktopNav()) {
     closeAllDropdowns();
   }
 
-  // Resize par desktop aane par open states clear kar dein
   window.addEventListener("resize", () => {
     if (isDesktopNav()) {
       closeAllDropdowns();
@@ -69,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Header se cursor bahar nikalte hi sab band (desktop)
   if (siteHeader) {
     siteHeader.addEventListener("mouseleave", () => {
       if (isDesktopNav()) {
@@ -87,7 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Dropdown toggle sirf mobile/tablet par kaam kare
   dropdownButtons.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       if (isDesktopNav()) {
@@ -111,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Kisi bhi link par click hone par menu band ho jaye
   document.querySelectorAll(".main-nav a").forEach((link) => {
     link.addEventListener("click", () => {
       closeAllDropdowns();
@@ -260,7 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // Home Consultation Form
   const consultForm = document.getElementById("consultForm");
   const formStatus = document.getElementById("formStatus");
   if (consultForm && formStatus) {
@@ -288,7 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact Us Form
   const contactForm = document.getElementById("contactForm");
   const contactStatus = document.getElementById("contactStatus");
   if (contactForm && contactStatus) {
@@ -316,7 +321,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Projects, Careers, ATG, Sugar & Fuel Forms
   validateForm("projectsForm", "pFullName", "pEmail", "projectsStatus", "#b42318");
   validateForm("careersForm", "carFullName", "carEmail", "careersStatus", "#b42318");
   validateForm("atgForm", "atgFullName", "atgEmail", "atgStatus", "#b42318");
