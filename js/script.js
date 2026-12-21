@@ -1,13 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
-  const PHONE_DISPLAY = "+92 344444841";
-  const PHONE_TEL = "tel:+92344444841";
+  const PHONE_DISPLAY = "+92 3117717078";
+  const PHONE_TEL = "tel:+923117717078";
   const EMAIL_ADDRESS = "info@spartanengineering.com";
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
   
-  const WHATSAPP_NUMBER = "+92 3217899269";
+  const WHATSAPP_NUMBER = "+92 3117717078";
   const WHATSAPP_TEXT = "Hello Spartan Engineering & Control, I would like to inquire about your services.";
 
   
