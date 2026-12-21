@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
-  const PHONE_DISPLAY = "+92 3444448413";
-  const PHONE_TEL = "tel:+923444448413";
+  const PHONE_DISPLAY = "+92 344444841";
+  const PHONE_TEL = "tel:+92344444841";
   const EMAIL_ADDRESS = "info@spartanengineering.com";
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
@@ -156,7 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const isOpen = item.classList.contains("open");
 
-      // Agar ek time par ek hi open rakhna ho to neeche wali 4 lines uncomment/use karein:
       faqItems.forEach((other) => {
         if (other !== item && other.classList.contains("open")) {
           other.classList.remove("open");
@@ -259,8 +258,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Projects, Careers & ATG Forms
+  // Projects, Careers, ATG, Sugar & Fuel Forms
   validateForm("projectsForm", "pFullName", "pEmail", "projectsStatus", "#b42318");
   validateForm("careersForm", "carFullName", "carEmail", "careersStatus", "#b42318");
   validateForm("atgForm", "atgFullName", "atgEmail", "atgStatus", "#b42318");
+  validateForm("sugarForm", "sugarFullName", "sugarEmail", "sugarStatus", "#b42318");
+  validateForm("fuelForm", "fuelFullName", "fuelEmail", "fuelStatus", "#b42318");
 });
