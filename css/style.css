@@ -166,19 +166,57 @@ ul {
   transform: translateY(-7.5px) rotate(-45deg);
 }
 
+/* Contact Us Button with Reflection Sweep */
 .btn-contact {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--navy-primary);
   color: var(--white);
-  padding: 10px 20px;
+  padding: 10px 22px;
   border-radius: 999px;
+  border: 1px solid rgba(125, 166, 209, 0.35);
   font-size: 15px;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   white-space: nowrap;
 }
 
+.btn-contact::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -160%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+}
+
 .btn-contact:hover {
-  background: var(--steel-blue);
+  background: #14375e;
+  border-color: rgba(125, 166, 209, 0.65);
+}
+
+.btn-contact:hover::after {
+  animation: contactShine 0.85s ease-out;
+}
+
+@keyframes contactShine {
+  0% {
+    left: -160%;
+  }
+  100% {
+    left: 160%;
+  }
 }
 
 .main-nav {
@@ -1011,12 +1049,18 @@ ul {
   margin: 46px auto;
 }
 
-/* ================= SUGAR & ETHANOL PAGE ================= */
+/* ================= SUGAR & ETHANOL PAGE (LEFT ALIGNED HERO) ================= */
+.sugar-hero {
+  justify-content: flex-start;
+  text-align: left;
+}
+
 .sugar-hero-content {
   position: relative;
   z-index: 2;
   max-width: 760px;
   text-align: left;
+  margin-left: 0;
   margin-right: auto;
 }
 
@@ -1032,6 +1076,7 @@ ul {
   color: #dce6f2;
   line-height: 1.65;
   margin-bottom: 34px;
+  margin-left: 0;
   max-width: 680px;
 }
 
@@ -1141,12 +1186,18 @@ ul {
   margin: 46px auto;
 }
 
-/* ================= FUEL FILLING RETAIL PAGE ================= */
+/* ================= FUEL FILLING RETAIL PAGE (LEFT ALIGNED HERO) ================= */
+.fuel-hero {
+  justify-content: flex-start;
+  text-align: left;
+}
+
 .fuel-hero-content {
   position: relative;
   z-index: 2;
   max-width: 720px;
   text-align: left;
+  margin-left: 0;
   margin-right: auto;
 }
 
@@ -1162,6 +1213,7 @@ ul {
   color: #dce6f2;
   line-height: 1.65;
   margin-bottom: 34px;
+  margin-left: 0;
   max-width: 660px;
 }
 
@@ -1462,27 +1514,35 @@ ul {
 .careers-hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 24, 40, 0.68);
+  background: linear-gradient(
+    90deg,
+    rgba(11, 24, 40, 0.28) 0%,
+    rgba(11, 24, 40, 0.62) 48%,
+    rgba(11, 24, 40, 0.82) 100%
+  );
   z-index: 1;
   pointer-events: none;
 }
 
+/* Careers content moved to RIGHT side */
 .careers-hero-content {
   position: relative;
   z-index: 2;
-  text-align: left;
-  max-width: 720px;
+  text-align: right;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .careers-hero h1 {
-  font-size: clamp(2.1rem, 6.8vw, 3.3rem);
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
   line-height: 1.18;
   font-weight: 700;
   margin-bottom: 22px;
 }
 
 .careers-hero p {
-  font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+  font-size: clamp(1.02rem, 2.6vw, 1.25rem);
   color: #e4edf7;
   line-height: 1.65;
 }
@@ -1659,7 +1719,7 @@ ul {
   transform: translateY(0);
 }
 
-/* ================= TABLET / DESKTOP (768px+) ================= */
+/* ================= TABLET (768px+) ================= */
 @media (min-width: 768px) {
   .stats-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -1736,39 +1796,45 @@ ul {
   .nav-item {
     border-bottom: none;
     position: relative;
+    padding: 16px 0;
   }
 
   .nav-link {
     width: auto;
-    padding: 10px 2px;
+    padding: 4px 2px;
     font-size: 15px;
     font-weight: 600;
     white-space: nowrap;
     gap: 6px;
     position: relative;
     justify-content: flex-start;
+    background: transparent;
   }
 
-  /* Hover / Active Underline */
+  .nav-link:hover {
+    background: transparent;
+  }
+
   .nav-link::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: 3px;
+    bottom: 0;
     width: 0;
     height: 2px;
     background-color: var(--navy-primary);
     transition: width 0.25s ease;
   }
 
-  .nav-link:hover::after,
   .nav-link.active::after,
-  .has-dropdown:hover > .nav-link::after,
-  .has-dropdown.open > .nav-link::after {
+  .has-dropdown:hover > .nav-link::after {
     width: 100%;
   }
 
-  /* Desktop Dropdown Level 1 */
+  .has-dropdown.open > .submenu {
+    display: none;
+  }
+
   .submenu {
     display: none;
     position: absolute;
@@ -1783,14 +1849,22 @@ ul {
     z-index: 1200;
   }
 
-  .has-dropdown:hover > .submenu,
-  .has-dropdown.open > .submenu {
+  .has-dropdown:hover > .submenu {
     display: block;
+  }
+
+  .has-dropdown.open > .dropdown-btn .arrow {
+    transform: rotate(0deg);
+  }
+
+  .has-dropdown:hover > .dropdown-btn .arrow {
+    transform: rotate(180deg);
   }
 
   .submenu-item {
     border-top: none;
     position: relative;
+    padding: 0;
   }
 
   .submenu-link {
@@ -1799,28 +1873,25 @@ ul {
     font-weight: 500;
     white-space: nowrap;
     background: transparent;
+    position: relative;
   }
 
   .submenu-link:hover {
     background: #ebf1f7;
   }
 
-  .submenu-link::after {
-    content: "";
-    position: absolute;
-    left: 18px;
-    bottom: 5px;
-    width: 0;
-    height: 1.5px;
-    background: var(--navy-primary);
-    transition: width 0.25s ease;
+  .submenu-item.open > .submenu-link .arrow {
+    transform: rotate(0deg);
   }
 
-  .submenu-item:hover > .submenu-link::after {
-    width: calc(100% - 36px);
+  .submenu-item:hover > .submenu-link .arrow {
+    transform: rotate(-90deg);
   }
 
-  /* Desktop Dropdown Level 2 */
+  .submenu-item.open > .nested-submenu {
+    display: none;
+  }
+
   .nested-submenu {
     display: none;
     position: absolute;
@@ -1835,8 +1906,7 @@ ul {
     z-index: 1300;
   }
 
-  .submenu-item:hover > .nested-submenu,
-  .submenu-item.open > .nested-submenu {
+  .submenu-item:hover > .nested-submenu {
     display: block;
   }
 
@@ -1863,7 +1933,6 @@ ul {
     text-underline-offset: 4px;
   }
 
-  /* Hide Hamburger on Desktop */
   .menu-toggle {
     display: none;
   }
@@ -1886,6 +1955,15 @@ ul {
   .btn-contact {
     padding: 9px 15px;
     font-size: 13.5px;
+  }
+}
+
+/* Careers Content Left Align on Mobile / Tablet */
+@media (max-width: 767px) {
+  .careers-hero-content {
+    text-align: left;
+    max-width: 100%;
+    margin-left: 0;
   }
 }
 
@@ -1928,6 +2006,8 @@ ul {
   .sugar-hero-content,
   .fuel-hero-content {
     text-align: left;
+    margin-left: 0;
+    max-width: 100%;
   }
 
   .careers-hero {
