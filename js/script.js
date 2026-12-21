@@ -6,11 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
-  // WhatsApp Number (country code ke saath, bina + ya space)
-  const WHATSAPP_NUMBER = "92344444841";
+  
+  const WHATSAPP_NUMBER = "+92 3217899269";
   const WHATSAPP_TEXT = "Hello Spartan Engineering & Control, I would like to inquire about your services.";
 
-  // Floating WhatsApp button par link set karein
+  
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
   document.querySelectorAll(".whatsapp-float").forEach((el) => {
     el.setAttribute("href", whatsappUrl);
