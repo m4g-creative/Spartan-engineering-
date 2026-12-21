@@ -1826,6 +1826,8 @@ ul {
     transition: width 0.25s ease;
   }
 
+  /* FIX: Hover underline for all items (Home, Our Services, Projects, Careers) */
+  .nav-link:hover::after,
   .nav-link.active::after,
   .has-dropdown:hover > .nav-link::after {
     width: 100%;
@@ -2061,5 +2063,54 @@ ul {
 
   .faq-answer {
     padding: 16px;
+  }
+}
+/* ================= FLOATING WHATSAPP BUTTON ================= */
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  display: block;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  transform: scale(1.08);
+  background-color: #20bd5a;
+  box-shadow:
+    0 0 10px rgba(37, 211, 102, 0.95),
+    0 0 22px rgba(37, 211, 102, 0.75),
+    0 0 38px rgba(37, 211, 102, 0.5);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
   }
 }
