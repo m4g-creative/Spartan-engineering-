@@ -1,17 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
-  const PHONE_DISPLAY = "+92 3444448413";
-  const PHONE_TEL = "tel:+923444448413";
+  const PHONE_DISPLAY = "+92 344444841";
+  const PHONE_TEL = "tel:+92344444841";
   const EMAIL_ADDRESS = "info@spartanengineering.com";
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
   // WhatsApp Number (country code without + or spaces)
-  const WHATSAPP_NUMBER = "923444448413";
+  const WHATSAPP_NUMBER = "92344444841";
   const WHATSAPP_TEXT =
     "Hello Spartan Engineering & Control, I would like to inquire about your services.";
 
-  // Set floating WhatsApp button links
+  // Set floating WhatsApp button links if button exists on page
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
     WHATSAPP_TEXT
   )}`;
@@ -329,4 +329,10 @@ document.addEventListener("DOMContentLoaded", () => {
   validateForm("atgForm", "atgFullName", "atgEmail", "atgStatus", "#b42318");
   validateForm("sugarForm", "sugarFullName", "sugarEmail", "sugarStatus", "#b42318");
   validateForm("fuelForm", "fuelFullName", "fuelEmail", "fuelStatus", "#b42318");
+  validateForm("controlValvesForm", "cvFullName", "cvEmail", "cvStatus", "#b42318");
+  validateForm("plcForm", "plcFullName", "plcEmail", "plcStatus", "#b42318");
+  validateForm("fireGasForm", "fgFullName", "fgEmail", "fgStatus", "#b42318");
+  validateForm("fieldInstForm", "fiFullName", "fiEmail", "fiStatus", "#b42318");
+  validateForm("vfdForm", "vfdFullName", "vfdEmail", "vfdStatus", "#b42318");
+  validateForm("otCyberForm", "ocFullName", "ocEmail", "ocStatus", "#b42318");
 });
