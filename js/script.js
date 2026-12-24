@@ -1,13 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ================= CENTRAL CONTACT SETTINGS =================
-  const PHONE_DISPLAY = "+92 3444448413";
-  const PHONE_TEL = "tel:+923444448413";
+  const PHONE_DISPLAY = "+92 344444841";
+  const PHONE_TEL = "tel:+92344444841";
   const EMAIL_ADDRESS = "info@spartanengineering.com";
   const ADDRESS_LINE_1 = "Building 93, Fairways Commercial Plaza, DHA Raya,";
   const ADDRESS_LINE_2 = "DHA Phase 6, Lahore";
 
   // WhatsApp Number (country code without + or spaces)
-  const WHATSAPP_NUMBER = "923444448413";
+  const WHATSAPP_NUMBER = "92344444841";
   const WHATSAPP_TEXT =
     "Hello Spartan Engineering & Control, I would like to inquire about your services.";
 
@@ -141,25 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4500);
   }
 
-  // ================= ONE-TIME REVEAL =================
-  const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    revealElements.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealElements.forEach((el) => el.classList.add("visible"));
-  }
-
   // ================= STATS COUNTERS =================
   const statNumbers = document.querySelectorAll(".stat-number");
   let countersDone = false;
@@ -239,6 +220,55 @@ document.addEventListener("DOMContentLoaded", () => {
       if (icon) icon.textContent = !isOpen ? "−" : "+";
     });
   });
+
+  // ================= PROJECT SNAPS LIGHTBOX =================
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const snapItems = document.querySelectorAll(".snap-item");
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lightbox-open");
+    if (lightboxImg) {
+      lightboxImg.src = "";
+      lightboxImg.alt = "";
+    }
+  };
+
+  if (lightbox && lightboxImg) {
+    snapItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const img = btn.querySelector("img");
+        if (!img || img.style.display === "none") return;
+        if (!img.complete || img.naturalWidth === 0) return;
+
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || "Project Snapshot";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("lightbox-open");
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  }
 
   // ================= FORMS VALIDATION =================
   const validateForm = (formId, nameId, emailId, statusId, errorColor) => {
@@ -335,4 +365,125 @@ document.addEventListener("DOMContentLoaded", () => {
   validateForm("fieldInstForm", "fiFullName", "fiEmail", "fiStatus", "#b42318");
   validateForm("vfdForm", "vfdFullName", "vfdEmail", "vfdStatus", "#b42318");
   validateForm("otCyberForm", "ocFullName", "ocEmail", "ocStatus", "#b42318");
+
+  // ================= SCROLL ANIMATIONS (REPLAY ON SCROLL) =================
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    try {
+      document.body.classList.add("js-anim");
+
+      const excludedSelector = [
+        ".site-header",
+        ".site-footer",
+        ".header-bar",
+        ".main-nav",
+        ".hero",
+        ".projects-hero",
+        ".careers-hero",
+        ".contact-top-strip",
+        ".lightbox",
+        ".whatsapp-float",
+        ".faq-answer",
+        ".brand"
+      ].join(",");
+
+      const cardSelector = [
+        ".wwd-item",
+        ".atg-feature-item",
+        ".atg-proposal-block",
+        ".control-why-item",
+        ".control-sol-block",
+        ".sugar-why-item",
+        ".sugar-eff-block",
+        ".fuel-core-item",
+        ".fuel-sol-block",
+        ".story-block",
+        ".snap-item",
+        ".wide-image",
+        ".story-image",
+        ".atg-dashboard-wrap",
+        ".sugar-refinery-wrap",
+        ".fuel-image-wrap",
+        ".control-image-wrap",
+        ".firegas-panel-wrap",
+        ".fieldinst-meter-wrap",
+        ".vfd-pumps-wrap",
+        ".otcyber-image-wrap",
+        ".hiring-image-box",
+        ".faq-item",
+        ".benefit-item",
+        ".hiring-step",
+        ".stat-box",
+        ".bordered-box",
+        ".projects-form",
+        ".consult-form",
+        ".contact-form",
+        ".contact-info-block"
+      ].join(",");
+
+      const textSelector = "h1, h2, h3, p, .story-caption, .cta-heading, .cta-desc";
+
+      const isExcluded = (el) => Boolean(el.closest(excludedSelector));
+      const animationTargets = new Set();
+
+      const registerTarget = (el, isVisual) => {
+        if (!el || animationTargets.has(el)) return;
+        if (isExcluded(el)) return;
+        if (el.closest(".anim-reveal")) return;
+
+        el.classList.add("anim-reveal");
+        if (isVisual) el.classList.add("anim-img");
+        animationTargets.add(el);
+      };
+
+      document.querySelectorAll(cardSelector).forEach((el) => {
+        registerTarget(el, true);
+      });
+
+      document.querySelectorAll(textSelector).forEach((el) => {
+        if (isExcluded(el)) return;
+        if (el.closest(".anim-reveal")) return;
+        registerTarget(el, false);
+      });
+
+      // Stagger siblings inside grids/lists (max 4 items)
+      const groups = new Map();
+      animationTargets.forEach((el) => {
+        if (!el.parentElement) return;
+        if (!groups.has(el.parentElement)) {
+          groups.set(el.parentElement, []);
+        }
+        groups.get(el.parentElement).push(el);
+      });
+
+      groups.forEach((items) => {
+        if (items.length < 2) return;
+        items.forEach((el, index) => {
+          const delay = Math.min(index, 4) * 0.06;
+          if (delay > 0) {
+            el.style.transitionDelay = `${delay}s`;
+          }
+        });
+      });
+
+      const scrollObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            } else {
+              entry.target.classList.remove("visible");
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      );
+
+      animationTargets.forEach((el) => scrollObserver.observe(el));
+    } catch (error) {
+      document.body.classList.remove("js-anim");
+    }
+  }
 });
