@@ -944,7 +944,7 @@ ul {
   max-width: 680px;
 }
 
-/* ================= PROJECT SNAPS (MOSAIC GALLERY) ================= */
+/* ================= PROJECT SNAPS (2 WIDE + 8 PORTRAIT) ================= */
 .project-snaps-section {
   background: #ffffff;
   padding: 64px 0 72px;
@@ -981,11 +981,12 @@ ul {
   display: block;
   width: 100%;
   padding: 0;
+  margin: 0;
   border: 1px solid var(--cutout-border);
   background-color: var(--cutout-bg);
   overflow: hidden;
   cursor: pointer;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -999,6 +1000,7 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
   transition: transform 0.45s ease;
 }
 
@@ -2329,7 +2331,7 @@ body.js-anim .anim-reveal.visible {
 
   .snap-item.featured {
     grid-column: span 2;
-    aspect-ratio: 16 / 8;
+    aspect-ratio: 16 / 9;
   }
 }
 
