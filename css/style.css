@@ -33,6 +33,10 @@ body {
   overflow-x: hidden;
 }
 
+body.lightbox-open {
+  overflow: hidden;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -938,6 +942,152 @@ ul {
   font-size: clamp(1.15rem, 3.2vw, 1.45rem);
   line-height: 1.55;
   max-width: 680px;
+}
+
+/* ================= PROJECT SNAPS (MOSAIC GALLERY) ================= */
+.project-snaps-section {
+  background: #ffffff;
+  padding: 64px 0 72px;
+  border-top: 1px solid #e6ecf3;
+}
+
+.snaps-eyebrow {
+  display: block;
+  text-align: center;
+  font-size: clamp(0.8rem, 2.2vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--steel-blue);
+  margin-bottom: 10px;
+}
+
+.snaps-heading {
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.18;
+  margin-bottom: 44px;
+}
+
+.project-snaps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.snap-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--cutout-border);
+  background-color: var(--cutout-bg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.snap-item.featured {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.snap-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.snap-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 24, 40, 0);
+  transition: background-color 0.25s ease;
+  pointer-events: none;
+}
+
+.snap-item:hover,
+.snap-item:focus-visible {
+  border-color: var(--steel-blue);
+  box-shadow: 0 8px 22px rgba(11, 24, 40, 0.16);
+  outline: none;
+}
+
+.snap-item:hover img,
+.snap-item:focus-visible img {
+  transform: scale(1.05);
+}
+
+.snap-item:hover::after,
+.snap-item:focus-visible::after {
+  background: rgba(11, 24, 40, 0.14);
+}
+
+/* ================= LIGHTBOX ================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 11, 19, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(125, 166, 209, 0.3);
+  background-color: #0b1522;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.05);
 }
 
 /* ================= ATG SOLUTIONS PAGE ================= */
@@ -2103,16 +2253,34 @@ ul {
   color: #cfd9e6;
 }
 
-/* ================= ONE-TIME SCROLL REVEAL ================= */
+/* ================= SCROLL ANIMATIONS (REPLAY ON SCROLL) ================= */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  opacity: 1;
+  transform: none;
 }
 
-.reveal.visible {
+body.js-anim .anim-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  will-change: opacity, transform;
+}
+
+body.js-anim .anim-reveal.anim-img {
+  transform: translateY(22px);
+}
+
+body.js-anim .anim-reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.js-anim .anim-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ================= TABLET (768px+) ================= */
@@ -2152,6 +2320,16 @@ ul {
 
   .control-why-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-snaps-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .snap-item.featured {
+    grid-column: span 2;
+    aspect-ratio: 16 / 8;
   }
 }
 
@@ -2444,6 +2622,7 @@ ul {
 
   .what-we-do-section,
   .stories-section,
+  .project-snaps-section,
   .projects-cta-section,
   .atg-features-section,
   .atg-proposal-section,
@@ -2471,6 +2650,13 @@ ul {
 
   .plc-panel-wrap {
     min-height: 200px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
   }
 
   .faq-question {
