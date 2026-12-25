@@ -170,60 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ================= STATS COUNTERS =================
-  const statNumbers = document.querySelectorAll(".stat-number");
-  let countersDone = false;
-
-  const runCounters = () => {
-    if (countersDone) return;
-    countersDone = true;
-
-    statNumbers.forEach((el) => {
-      const target = parseFloat(el.dataset.count);
-      const suffix = el.dataset.suffix || "";
-      const isDecimal = target % 1 !== 0;
-      const duration = 1200;
-      const startTime = performance.now();
-
-      const update = (now) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const current = target * progress;
-
-        if (isDecimal) {
-          el.textContent = current.toFixed(1) + suffix;
-        } else {
-          el.textContent = Math.floor(current) + suffix;
-        }
-
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
-        }
-      };
-
-      requestAnimationFrame(update);
-    });
-  };
-
-  const statsSection = document.querySelector(".stats-section");
-  if (statsSection && "IntersectionObserver" in window) {
-    const statsObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runCounters();
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    statsObserver.observe(statsSection);
-  } else {
-    runCounters();
-  }
-
   // ================= FAQ ACCORDION =================
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -409,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ".header-bar",
         ".main-nav",
         ".hero",
+        ".process-section",
         ".projects-hero",
         ".careers-hero",
         ".contact-top-strip",
@@ -444,7 +391,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ".faq-item",
         ".benefit-item",
         ".hiring-step",
-        ".stat-box",
         ".bordered-box",
         ".projects-form",
         ".consult-form",
@@ -477,7 +423,6 @@ document.addEventListener("DOMContentLoaded", () => {
         registerTarget(el, false);
       });
 
-      // Stagger siblings inside grids/lists (max 4 items)
       const groups = new Map();
       animationTargets.forEach((el) => {
         if (!el.parentElement) return;
