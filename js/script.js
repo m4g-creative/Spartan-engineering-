@@ -129,17 +129,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ================= HERO SLIDESHOW =================
+  // ================= HERO SLIDESHOW + INDICATORS =================
   const heroSlides = document.querySelectorAll(".hero-slide");
+  const heroIndicators = document.querySelectorAll(".hero-indicator");
   let activeSlide = 0;
+  let heroInterval = null;
+
+  const setActiveHeroSlide = (index) => {
+    if (!heroSlides.length) return;
+    activeSlide = (index + heroSlides.length) % heroSlides.length;
+
+    heroSlides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === activeSlide);
+    });
+
+    heroIndicators.forEach((ind, i) => {
+      ind.classList.toggle("active", i === activeSlide);
+    });
+  };
+
+  const startHeroSlider = () => {
+    if (heroSlides.length <= 1) return;
+    if (heroInterval) clearInterval(heroInterval);
+    heroInterval = setInterval(() => {
+      setActiveHeroSlide(activeSlide + 1);
+    }, 4500);
+  };
 
   if (heroSlides.length > 1) {
-    setInterval(() => {
-      heroSlides[activeSlide].classList.remove("active");
-      activeSlide = (activeSlide + 1) % heroSlides.length;
-      heroSlides[activeSlide].classList.add("active");
-    }, 4500);
+    startHeroSlider();
   }
+
+  heroIndicators.forEach((indicator) => {
+    indicator.addEventListener("click", () => {
+      const slideIndex = parseInt(indicator.dataset.slide, 10);
+      if (!isNaN(slideIndex)) {
+        setActiveHeroSlide(slideIndex);
+        startHeroSlider();
+      }
+    });
+  });
 
   // ================= STATS COUNTERS =================
   const statNumbers = document.querySelectorAll(".stat-number");
