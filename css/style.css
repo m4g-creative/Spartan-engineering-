@@ -597,7 +597,6 @@ ul {
   overflow: hidden;
 }
 
-/* Soft fade edges for smooth corporate look */
 .process-viewport::before,
 .process-viewport::after {
   content: "";
@@ -1280,6 +1279,547 @@ ul {
 .lightbox-close:hover {
   background: rgba(255, 255, 255, 0.24);
   transform: scale(1.05);
+}
+
+/* ================= SWITCHGEAR & CABLE TRAYS PAGE ================= */
+.switchgear-intro-section {
+  background: #f4f6fa;
+  border-bottom: 1px solid #e6ecf3;
+  padding: 64px 0;
+}
+
+.sg-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.sg-intro-content {
+  text-align: left;
+}
+
+.sg-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--steel-blue);
+  margin-bottom: 14px;
+}
+
+.sg-eyebrow.centered {
+  display: block;
+  text-align: center;
+}
+
+.sg-heading {
+  font-size: clamp(2rem, 5.5vw, 2.9rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.18;
+  margin-bottom: 22px;
+}
+
+.sg-text {
+  font-size: clamp(1rem, 2.3vw, 1.12rem);
+  color: #364b68;
+  line-height: 1.78;
+  margin-bottom: 18px;
+}
+
+.sg-text:last-child {
+  margin-bottom: 0;
+}
+
+.sg-intro-media {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  background-color: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sg-intro-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sg-range-section {
+  background: var(--white);
+  padding: 64px 0 72px;
+}
+
+.sg-section-heading {
+  text-align: center;
+  font-size: clamp(2rem, 5.5vw, 2.8rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.18;
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+
+.sg-section-sub {
+  text-align: center;
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  color: #4a5d73;
+  line-height: 1.65;
+  max-width: 700px;
+  margin: 0 auto 46px;
+}
+
+.sg-featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.sg-card {
+  background: #f7f9fc;
+  border: 1px solid #dbe3ec;
+  border-radius: 4px;
+  padding: 18px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sg-card:hover {
+  border-color: var(--steel-blue);
+  box-shadow: 0 8px 22px rgba(11, 24, 40, 0.08);
+}
+
+.sg-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sg-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sg-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.sg-card-desc {
+  font-size: 0.95rem;
+  color: #4a5d73;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.sg-quote-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  border-bottom: 1.5px solid var(--steel-blue);
+  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-quote-link:hover {
+  color: var(--steel-blue);
+}
+
+.sg-view-all-wrap {
+  text-align: center;
+  margin-top: 42px;
+}
+
+.btn-sg-view-all {
+  display: inline-block;
+  background: var(--navy-primary);
+  color: var(--white);
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-sg-view-all:hover {
+  background: var(--steel-blue);
+}
+
+.sg-industries-section {
+  background: #f4f6fa;
+  border-top: 1px solid #e6ecf3;
+  border-bottom: 1px solid #e6ecf3;
+  padding: 64px 0 72px;
+}
+
+.sg-industries-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.sg-industry-card {
+  background: var(--white);
+  border: 1px solid #dbe3ec;
+  border-radius: 4px;
+  padding: 26px 22px;
+  text-align: left;
+}
+
+.sg-industry-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--steel-blue);
+  margin-bottom: 16px;
+}
+
+.sg-industry-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sg-industry-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.sg-industry-card p {
+  font-size: 0.95rem;
+  color: #4a5d73;
+  line-height: 1.65;
+}
+
+.sg-catalog-section {
+  background: var(--white);
+  padding: 64px 0 72px;
+}
+
+.sg-catalog-heading {
+  text-align: center;
+  font-size: clamp(1.9rem, 5.5vw, 2.7rem);
+  font-weight: 700;
+  color: #132752;
+  margin-bottom: 8px;
+}
+
+.sg-catalog-count {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4a5d73;
+  margin-bottom: 40px;
+}
+
+.sg-catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* ================= CABLE TRAYS PAGE ================= */
+.ct-hero-section {
+  background: var(--navy-section);
+  color: var(--white);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--cutout-border);
+}
+
+.ct-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.ct-hero-content {
+  text-align: left;
+}
+
+.ct-hero-content h1 {
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.ct-hero-lead {
+  font-size: clamp(1rem, 2.3vw, 1.14rem);
+  color: #dce6f2;
+  line-height: 1.78;
+  margin-bottom: 28px;
+  max-width: 620px;
+}
+
+.btn-ct-hero {
+  display: inline-block;
+  background: var(--white);
+  color: var(--navy-primary);
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ct-hero:hover {
+  background: #e6edf5;
+}
+
+.ct-hero-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ct-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ct-types-section {
+  background: #f4f6fa;
+  padding: 64px 0 72px;
+}
+
+.ct-heading {
+  font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.ct-heading.light {
+  color: var(--white);
+}
+
+.ct-subheading {
+  font-size: clamp(1.4rem, 4vw, 1.95rem);
+  font-weight: 700;
+  color: #132752;
+  line-height: 1.25;
+  margin: 44px 0 20px;
+}
+
+.ct-lead-highlight {
+  font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+  color: var(--navy-primary);
+  line-height: 1.72;
+  padding: 16px 20px;
+  border-left: 3px solid var(--steel-blue);
+  background: #e9eff6;
+  margin-bottom: 24px;
+}
+
+.ct-text {
+  font-size: clamp(1rem, 2.3vw, 1.1rem);
+  color: #364b68;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.ct-text.light {
+  color: #dce6f2;
+}
+
+.ct-types-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 34px 0 8px;
+}
+
+.ct-type-card {
+  background: var(--cutout-bg);
+  border: 1px solid var(--cutout-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ct-type-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--cutout-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ct-type-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ct-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border: 1px solid #d5dfe9;
+  background: var(--white);
+}
+
+.ct-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.ct-table th {
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-blue);
+  padding: 16px 20px;
+  border-bottom: 1px solid #d5dfe9;
+  background: #f7f9fc;
+}
+
+.ct-table td {
+  font-size: 0.98rem;
+  color: #364b68;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e8eef5;
+  line-height: 1.55;
+}
+
+.ct-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ct-table td:first-child {
+  font-weight: 600;
+  color: var(--navy-primary);
+}
+
+.ct-finishes-section {
+  background: var(--white);
+  padding: 64px 0 72px;
+  border-bottom: 1px solid #e6ecf3;
+}
+
+.ct-finish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 26px 0 10px;
+}
+
+.ct-finish-item {
+  padding: 18px 20px;
+  background: #f7f9fc;
+  border: 1px solid #dbe3ec;
+  border-left: 3px solid var(--steel-blue);
+  border-radius: 4px;
+}
+
+.ct-finish-item h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 6px;
+}
+
+.ct-finish-item p {
+  font-size: 0.98rem;
+  color: #4a5d73;
+  line-height: 1.7;
+}
+
+.ct-note {
+  font-size: 0.98rem;
+  color: #364b68;
+  line-height: 1.75;
+  background: #e9eff6;
+  border-left: 3px solid var(--navy-primary);
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+.ct-sizes-section {
+  background: var(--navy-section);
+  color: var(--white);
+  padding: 64px 0 72px;
+}
+
+.ct-spec-list {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 18px 0 24px;
+  color: #dce6f2;
+  font-size: clamp(1rem, 2.4vw, 1.14rem);
+  line-height: 1.9;
+}
+
+.ct-spec-list strong {
+  color: var(--white);
+}
+
+.ct-guide-section {
+  background: #f4f6fa;
+  padding: 64px 0 72px;
+}
+
+.ct-check-list {
+  list-style: decimal;
+  padding-left: 22px;
+  margin: 16px 0 10px;
+  color: #364b68;
+  font-size: clamp(1rem, 2.3vw, 1.1rem);
+  line-height: 1.85;
+}
+
+.ct-fit-list {
+  list-style: disc;
+  padding-left: 22px;
+  color: #364b68;
+  font-size: clamp(1rem, 2.3vw, 1.1rem);
+  line-height: 1.85;
 }
 
 /* ================= ATG SOLUTIONS PAGE ================= */
@@ -2519,6 +3059,50 @@ body.js-anim .anim-reveal.visible {
     grid-column: span 2;
     aspect-ratio: 16 / 9;
   }
+
+  .sg-intro-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+  }
+
+  .sg-featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sg-industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sg-catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ct-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+  }
+
+  .ct-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .sg-featured-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sg-industries-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sg-catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ct-types-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* ================= DESKTOP HORIZONTAL NAV (900px+) ================= */
@@ -2865,6 +3449,15 @@ body.js-anim .anim-reveal.visible {
   .fuel-solutions-section,
   .control-why-section,
   .control-solutions-section,
+  .switchgear-intro-section,
+  .sg-range-section,
+  .sg-industries-section,
+  .sg-catalog-section,
+  .ct-hero-section,
+  .ct-types-section,
+  .ct-finishes-section,
+  .ct-sizes-section,
+  .ct-guide-section,
   .faq-section {
     padding: 48px 0 56px;
   }
@@ -2876,8 +3469,10 @@ body.js-anim .anim-reveal.visible {
   .firegas-panel-wrap,
   .fieldinst-meter-wrap,
   .vfd-pumps-wrap,
-  .otcyber-image-wrap {
-    margin-top: 24px;
+  .otcyber-image-wrap,
+  .sg-intro-media,
+  .ct-hero-media {
+    margin-top: 0;
     min-height: 200px;
   }
 
