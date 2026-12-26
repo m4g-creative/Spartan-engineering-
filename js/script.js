@@ -1,4 +1,60 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ================= AUTO INJECT NEW PRODUCT MENU LINKS =================
+  // Automatically adds new product pages into the Products dropdown on every page
+  const extraProducts = [
+    {
+      label: "Switchgear & Cable Trays",
+      file: "switchgear-panels.html"
+    },
+    {
+      label: "Cable Trays",
+      file: "cable-trays.html"
+    }
+  ];
+
+  const getProductsLinkPrefix = () => {
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes("/products/")) return "";
+    if (path.includes("/industries/") || path.includes("/industrial-solutions/")) {
+      return "../products/";
+    }
+    return "products/";
+  };
+
+  const productsPrefix = getProductsLinkPrefix();
+
+  document.querySelectorAll(".submenu-item").forEach((item) => {
+    const btnText = item.querySelector(".submenu-link span");
+    const nestedList = item.querySelector(".nested-submenu");
+    if (!btnText || !nestedList) return;
+
+    if (btnText.textContent.trim().toLowerCase() === "products") {
+      extraProducts.forEach((prod) => {
+        const href = `${productsPrefix}${prod.file}`;
+        const exists = Array.from(nestedList.querySelectorAll("a")).some(
+          (a) => a.getAttribute("href") === href || a.textContent.trim() === prod.label
+        );
+        if (!exists) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = prod.label;
+          li.appendChild(a);
+          nestedList.appendChild(li);
+        }
+      });
+
+      // Highlight current product page if we are on it
+      const currentPath = window.location.pathname.toLowerCase();
+      nestedList.querySelectorAll("a").forEach((a) => {
+        const linkPath = a.getAttribute("href").toLowerCase();
+        if (currentPath.endsWith(linkPath.split("/").pop())) {
+          a.classList.add("active-link");
+        }
+      });
+    }
+  });
+
   // ================= CENTRAL CONTACT SETTINGS =================
   const PHONE_DISPLAY = "+92 344444841";
   const PHONE_TEL = "tel:+92344444841";
@@ -340,6 +396,8 @@ document.addEventListener("DOMContentLoaded", () => {
   validateForm("fieldInstForm", "fiFullName", "fiEmail", "fiStatus", "#b42318");
   validateForm("vfdForm", "vfdFullName", "vfdEmail", "vfdStatus", "#b42318");
   validateForm("otCyberForm", "ocFullName", "ocEmail", "ocStatus", "#b42318");
+  validateForm("switchgearForm", "sgFullName", "sgEmail", "sgStatus", "#b42318");
+  validateForm("cableTraysForm", "ctFullName", "ctEmail", "ctStatus", "#b42318");
 
   // ================= SCROLL ANIMATIONS (REPLAY ON SCROLL) =================
   const prefersReducedMotion =
@@ -356,6 +414,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ".main-nav",
         ".hero",
         ".process-section",
+        ".switchgear-intro-section",
+        ".ct-hero-section",
         ".projects-hero",
         ".careers-hero",
         ".contact-top-strip",
@@ -377,6 +437,11 @@ document.addEventListener("DOMContentLoaded", () => {
         ".fuel-sol-block",
         ".story-block",
         ".snap-item",
+        ".sg-card",
+        ".sg-industry-card",
+        ".ct-type-card",
+        ".ct-finish-item",
+        ".ct-table-wrap",
         ".wide-image",
         ".story-image",
         ".atg-dashboard-wrap",
